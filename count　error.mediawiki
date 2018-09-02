@@ -1,0 +1,25 @@
+lunch/vender/cakephp/cakephp/src/View/Form/EntityContext.php
+476行目
+修正前
+
+ >  `protected function _getTable($parts, $rootFallback = true)
+ >     {
+ >         if (count($parts) === 1) {
+ >             return $this->_tables[$this->_rootName];
+ >         }`
+
+
+修正後
+
+ >  `protected function _getTable($parts, $rootFallback = true)
+ >     {
+ >         if(is_object($parts)) {
+ >             return false;
+ >         }
+ >         if (count($parts) === 1) {
+ >             return $this->_tables[$this->_rootName];
+ >         }`
+
+entityで定義したテーブルのチェックを行っているみたい（たぶんそう）
+なファンクション。オブジェクトがカウントに渡るとエラーになるので
+先頭で返しす作業追加
