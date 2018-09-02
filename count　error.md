@@ -3,4 +3,6 @@ lunch/vender/cakephp/cakephp/src/View/Form/EntityContext.php
 if(is_object($parts)){
             return false;
 }
-を追加しましょう
+entityで定義したテーブルのチェックを行っているみたい（たぶんそう）
+なファンクション。オブジェクトがカウントに渡るとエラーになるので
+先頭で返しす作業追加
